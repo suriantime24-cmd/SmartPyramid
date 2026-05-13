@@ -6,13 +6,11 @@
     <title>GeoSMART | Limas Segi Empat</title>
 
     <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <style>
         * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Verdana, sans-serif; }
-
         body {
             margin: 0;
             background: linear-gradient(135deg, #2e1065 0%, #7e22ce 100%);
@@ -20,35 +18,16 @@
             overflow-x: hidden;
             min-height: 100vh;
         }
-
         .navbar {
             background: rgba(88, 28, 135, 0.7);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid rgba(216, 180, 254, 0.2);
         }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 800;
-            font-size: 20px;
-            color: #facc15;
-            text-decoration: none;
-        }
-
-        .hero {
-            padding: 100px 15px 40px;
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            font-weight: 800;
-            /* Warna Ungu Light */
-            color: #d8b4fe; 
-            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
-        }
-
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: #facc15; text-decoration: none; }
+        .btn-logout { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); padding: 5px 15px; border-radius: 8px; font-size: 0.8rem; text-decoration: none; transition: all 0.3s; }
+        .btn-logout:hover { background: #ef4444; color: white; }
+        .hero { padding: 100px 15px 40px; }
+        .hero h1 { font-size: 3rem; font-weight: 800; color: #d8b4fe; text-shadow: 2px 2px 10px rgba(0,0,0,0.3); }
         .section {
             background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(5px);
@@ -58,199 +37,159 @@
             box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
             border: 1px solid rgba(216, 180, 254, 0.3);
         }
-
-        .geo-box {
-            background: rgba(15, 23, 42, 0.4);
-            border-radius: 16px;
-            padding: 20px;
-            border: 1px solid rgba(216, 180, 254, 0.1);
-        }
-
-        .formula-card {
-            background: rgba(255, 255, 255, 0.05);
-            border-left: 4px solid #facc15;
-            padding: 15px;
-            border-radius: 10px;
-            margin: 10px 0;
-        }
-
-        .iframe-wrapper {
-            position: relative;
-            width: 100%;
-            padding-bottom: 56.25%;
-        }
-
-        .iframe-wrapper iframe {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            border: 0; border-radius: 14px;
-        }
-
-        .question-text {
-            color: #e9d5ff;
-            font-weight: 600;
-            margin-bottom: 15px;
-            display: block;
-        }
-
-        .btn-game {
-            background-color: #facc15;
-            color: #422006 !important;
-            border: none;
-            font-weight: 700;
-            padding: 10px 20px;
-            border-radius: 10px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 0 #ca8a04;
-        }
-
-        .btn-game:hover {
-            background-color: #fde047;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 0 #ca8a04;
-        }
-
-        .btn-game:active {
-            transform: translateY(2px);
-            box-shadow: none;
-        }
-
-        @media(max-width: 768px) {
-            .hero h1 { font-size: 2.2rem; }
-        }
+        .geo-box { background: rgba(15, 23, 42, 0.4); border-radius: 16px; padding: 20px; border: 1px solid rgba(216, 180, 254, 0.1); }
+        .formula-card { background: rgba(255, 255, 255, 0.05); border-left: 4px solid #facc15; padding: 15px; border-radius: 10px; margin: 10px 0; }
+        .iframe-wrapper { position: relative; width: 100%; padding-bottom: 56.25%; }
+        .iframe-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; border-radius: 14px; }
+        .question-text { color: #e9d5ff; font-weight: 600; margin-bottom: 15px; display: block; }
+        .btn-game { background-color: #facc15; color: #422006 !important; border: none; font-weight: 700; padding: 8px 18px; border-radius: 10px; transition: 0.3s; box-shadow: 0 4px 0 #ca8a04; }
+        .btn-game:hover { background-color: #fde047; transform: translateY(-2px); }
+        .example-box { border-left: 3px dashed #d8b4fe; padding-left: 15px; margin-top: 15px; }
     </style>
 </head>
 
 <body>
-
     <nav class="navbar fixed-top">
         <div class="container d-flex justify-content-between align-items-center">
-            <a class="brand" href="#">
-                <i class="fa-solid fa-shapes"></i>
-                SmartPyramid
-            </a>
+            <a class="brand" href="#"><i class="fa-solid fa-shapes"></i> SmartPyramid</a>
+            <div class="d-flex align-items-center gap-3">
+                <span id="userNameDisplay" class="text-warning fw-bold d-none d-md-inline"></span>
+                <a href="login.html" class="btn-logout"><i class="fa-solid fa-right-from-bracket me-1"></i> Kembali</a>
+            </div>
         </div>
     </nav>
 
     <section class="hero">
         <div class="container">
-
-            <small class="text-uppercase fw-bold" style="color: #d8b4fe;">SELAMAT DATANG</small>
-            <h1 class="mt-2 text-uppercase"> LIMAS SEGI EMPAT</h1>
-
-            <p class="mt-3 opacity-75">
-                Media pembelajaran geometri berbasis web interaktif 
-                dengan visualisasi 3D dan animasi jaring-jaring limas.
-            </p>
+            <small class="text-uppercase fw-bold" style="color: #d8b4fe;">MODUL BELAJAR</small>
+            <h1 class="mt-2 text-uppercase">LIMAS SEGI EMPAT</h1>
 
             <div class="section">
-                <h4 class="text-warning mb-3">
-                    <i class="fa-solid fa-pyramid"></i> Apa itu Limas Segi Empat?
-                </h4>
-                
-                
-
+                <h4 class="text-warning mb-3"><i class="fa-solid fa-book-open"></i> Penjelasan Konsep</h4>
                 <p style="text-align:justify">
-                    <b>Limas Segi Empat</b> adalah bangun ruang yang dibatasi oleh sebuah 
-                    <b>alas berbentuk segi empat</b> dan empat buah 
-                    <b>sisi tegak berbentuk segitiga</b> yang bertemu pada satu titik puncak. 
+                    Limas segi empat adalah bangun ruang tiga dimensi yang memiliki alas berbentuk segi empat (bisa berupa persegi atau persegi panjang) dan sisi-sisi tegak berbentuk segitiga yang puncaknya saling berhimpit pada satu titik. 
                 </p>
-
-                <div class="row mt-4">
+                <div class="row">
                     <div class="col-md-6">
                         <div class="formula-card">
-                            <h6 class="text-warning fw-bold"><i class="fa-solid fa-square-root-variable me-2"></i>Rumus Volume</h6>
-                            <p class="mb-0 fs-5">$$V = \frac{1}{3} \times L_{alas} \times t$$</p>
+                            <h6 class="text-warning fw-bold">1. Luas Permukaan (LP)</h6>
+                            <p class="small">Menghitung seluruh permukaan luar limas (Alas + 4 Segitiga).</p>
+                            <p class="fs-5 text-center">$$L = L_{alas} + (4 \times L_{\Delta \text{tegak}})$$</p>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="formula-card">
-                            <h6 class="text-warning fw-bold"><i class="fa-solid fa-expand me-2"></i>Luas Permukaan</h6>
-                            <p class="mb-0 fs-5">$$L = L_{alas} + L_{\text{seluruh sisi tegak}}$$</p>
+                            <h6 class="text-warning fw-bold">2. Volume (V)</h6>
+                            <p class="small">Menghitung kapasitas atau isi di dalam limas tersebut.</p>
+                            <p class="fs-5 text-center">$$V = \frac{1}{3} \times L_{alas} \times t$$</p>
                         </div>
                     </div>
-                </div>
-
-                <div class="row mt-3">
-                    <div class="col-6 col-md-4"><i class="fa-solid fa-square text-warning me-2"></i> 5 Sisi</div>
-                    <div class="col-6 col-md-4"><i class="fa-solid fa-lines-leaning text-warning me-2"></i> 8 Rusuk</div>
-                    <div class="col-6 col-md-4"><i class="fa-solid fa-circle text-warning me-2"></i> 5 Titik Sudut</div>
                 </div>
             </div>
 
             <div class="section">
-                <h2 class="mb-4">Eksplorasi Jaring-Jaring</h2>
-                
-                
-
-[Image of the net of a square pyramid]
-
-
+                <h2 class="mb-4 text-warning">Eksplorasi Jaring-Jaring</h2>
                 <div class="geo-box">
                     <div class="iframe-wrapper mb-3">
-                        <iframe src="https://www.geogebra.org/material/iframe/id/tjvf5tww/width/1280/height/720/rc/false/ai/false"></iframe>
+                        <iframe src="https://www.geogebra.org/material/iframe/id/tjvf5tww/width/1280/height/720/rc/false/ai/true"></iframe>
                     </div>
+                    <p class="small opacity-75 italic text-center">Geser slider pada animasi di atas untuk membuka dan menutup limas.</p>
+                </div>
+            </div>
 
-                    <h5 class="text-warning mt-4">🧩 Aktivitas Logika: Analisis Sisi</h5>
-                    <p class="question-text">Ada berapa banyak sisi yang berbentuk segitiga pada limas segi empat?</p>
-                    <button class="btn btn-game m-1" onclick="cekEksplorasi('jr1', '4 Sisi', this)">1 Sisi</button>
-                    <button class="btn btn-game m-1" onclick="cekEksplorasi('jr1', '4 Sisi', this)">4 Sisi</button>
-                    <button class="btn btn-game m-1" onclick="cekEksplorasi('jr1', '4 Sisi', this)">5 Sisi</button>
-                    <div id="res-jr1" class="mt-2 fw-bold"></div>
+            <div class="section">
+                <h4 class="text-warning mb-3"><i class="fa-solid fa-pencil-square"></i> Contoh Soal & Pembahasan</h4>
+                <div class="geo-box">
+                    <h6><strong>Soal:</strong></h6>
+                    <p>Sebuah limas persegi memiliki panjang sisi alas 10 cm dan tinggi limas 12 cm. Hitunglah volumenya!</p>
+                    <div class="example-box">
+                        <p class="mb-1 text-warning"><strong>Pembahasan:</strong></p>
+                        <p class="small mb-0">
+                            Diketahui: sisi (s) = 10 cm, tinggi (t) = 12 cm <br>
+                            $L_{alas} = s \times s = 10 \times 10 = 100 \text{ cm}^2$ <br>
+                            $V = \frac{1}{3} \times 100 \times 12$ <br>
+                            $V = 100 \times 4 = 400 \text{ cm}^3$
+                        </p>
+                    </div>
                 </div>
             </div>
 
             <div class="section border-warning" style="border-width: 2px;">
                 <h2 class="text-warning"><i class="fa-solid fa-gamepad"></i> Geo-Game Zone</h2>
-                <p class="opacity-75">Klik jawaban yang benar untuk memenangkan game!</p>
+                <p class="opacity-75">Selesaikan tantangan berikut untuk menguji pemahamanmu!</p>
 
                 <div class="geo-box mb-4">
-                    <span class="question-text">1. Berapa banyak lidi yang dibutuhkan untuk membuat seluruh rusuk limas segi empat?</span>
-                    <button class="btn btn-game m-1" onclick="cekGame('g1', 'salah', this)">12 Lidi</button>
-                    <button class="btn btn-game m-1" onclick="cekGame('g1', 'benar', this)">8 Lidi</button>
+                    <span class="question-text">1. Berapa jumlah titik sudut pada limas segi empat?</span>
+                    <button class="btn btn-game m-1" onclick="cekGame('g1', '5', this)">4</button>
+                    <button class="btn btn-game m-1" onclick="cekGame('g1', '5', this)">5</button>
+                    <button class="btn btn-game m-1" onclick="cekGame('g1', '5', this)">6</button>
                     <div id="game-g1" class="mt-2 fw-bold"></div>
                 </div>
 
                 <div class="geo-box mb-4">
-                    <span class="question-text">2. Berapa jumlah rusuk yang tegak (mengarah ke titik puncak)?</span>
-                    <button class="btn btn-game m-1" onclick="cekGame('g2', 'salah', this)">2 Rusuk</button>
-                    <button class="btn btn-game m-1" onclick="cekGame('g2', 'benar', this)">4 Rusuk</button>
+                    <span class="question-text">2. Jika alas berbentuk persegi panjang (8cm x 5cm), berapakah luas alasnya?</span>
+                    <button class="btn btn-game m-1" onclick="cekGame('g2', '40', this)">13 cm²</button>
+                    <button class="btn btn-game m-1" onclick="cekGame('g2', '40', this)">40 cm²</button>
+                    <button class="btn btn-game m-1" onclick="cekGame('g2', '40', this)">80 cm²</button>
                     <div id="game-g2" class="mt-2 fw-bold"></div>
                 </div>
 
                 <div class="geo-box mb-4">
-                    <span class="question-text">3. Berapa total jumlah sisi (alas + tegak) pada limas ini?</span>
-                    <button class="btn btn-game m-1" onclick="cekGame('g3', 'salah', this)">4 Sisi</button>
-                    <button class="btn btn-game m-1" onclick="cekGame('g3', 'benar', this)">5 Sisi</button>
+                    <span class="question-text">3. Apa bentuk sisi tegak dari sebuah limas?</span>
+                    <button class="btn btn-game m-1" onclick="cekGame('g3', 'Segitiga', this)">Persegi</button>
+                    <button class="btn btn-game m-1" onclick="cekGame('g3', 'Segitiga', this)">Segitiga</button>
+                    <button class="btn btn-game m-1" onclick="cekGame('g3', 'Segitiga', this)">Trapesium</button>
                     <div id="game-g3" class="mt-2 fw-bold"></div>
+                </div>
+
+                <div class="geo-box mb-4">
+                    <span class="question-text">4. Hitung volume limas jika Luas Alas = 30 cm² dan Tinggi = 10 cm!</span>
+                    <button class="btn btn-game m-1" onclick="cekGame('g4', '100', this)">300 cm³</button>
+                    <button class="btn btn-game m-1" onclick="cekGame('g4', '100', this)">150 cm³</button>
+                    <button class="btn btn-game m-1" onclick="cekGame('g4', '100', this)">100 cm³</button>
+                    <div id="game-g4" class="mt-2 fw-bold"></div>
+                </div>
+
+                <div class="geo-box mb-4">
+                    <span class="question-text">5. Berapa jumlah rusuk pada limas segi empat?</span>
+                    <button class="btn btn-game m-1" onclick="cekGame('g5', '8', this)">5</button>
+                    <button class="btn btn-game m-1" onclick="cekGame('g5', '8', this)">8</button>
+                    <button class="btn btn-game m-1" onclick="cekGame('g5', '8', this)">12</button>
+                    <div id="game-g5" class="mt-2 fw-bold"></div>
                 </div>
             </div>
         </div>
     </section>
 
     <footer class="text-center pb-5 opacity-50">
-        <small>&copy; 2026 GeoSMART Learning Module</small>
+        <small>&copy; 2026 GeoSMART Learning Module | Designed for SURIANTI</small>
     </footer>
 
     <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
     <script>
-        function cekEksplorasi(idTarget, kunci, elemen) {
-            let res = document.getElementById('res-' + idTarget);
-            if(elemen.innerText.trim() === kunci) {
-                res.innerHTML = "<span class='text-warning'>✅ Luar biasa! Surianti benar.</span>";
-            } else {
-                res.innerHTML = "<span class='text-light opacity-75'>❌ Coba amati lagi gambarnya ya...</span>";
-            }
+        const currentUser = localStorage.getItem('userGeoSmart') || "Sobat Smart";
+        document.getElementById('userNameDisplay').innerText = "Halo, " + currentUser;
+
+        function bicara(teks) {
+            const msg = new SpeechSynthesisUtterance(teks);
+            msg.lang = 'id-ID';
+            window.speechSynthesis.speak(msg);
         }
 
-        function cekGame(id, status, elemen) {
+        function cekGame(id, kunci, elemen) {
             let res = document.getElementById('game-' + id);
-            if(status === 'benar') {
-                res.innerHTML = "<span class='text-warning' style='text-shadow: 0 0 10px rgba(250,204,21,0.5)'>🌟 BRILIAN! Kamu Benar!</span>";
+            let userAns = elemen.innerText.split(' ')[0]; // Ambil angka/kata depannya saja
+            
+            if(userAns === kunci || elemen.innerText.trim() === kunci) {
+                res.innerHTML = `<span class='text-warning'>✅ Benar! Brilian, ${currentUser}!</span>`;
+                elemen.classList.replace('btn-game', 'btn-success');
+                bicara("Jawaban benar! Kamu pintar sekali " + currentUser);
             } else {
-                res.innerHTML = "<span class='text-light opacity-50'>☁️ Oops! Ayo coba lagi.</span>";
+                res.innerHTML = "<span class='text-light opacity-50'>❌ Kurang tepat, coba lagi ya!</span>";
+                elemen.classList.add('btn-danger');
+                setTimeout(() => elemen.classList.remove('btn-danger'), 500);
             }
         }
     </script>
